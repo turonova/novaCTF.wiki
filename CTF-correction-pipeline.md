@@ -2,7 +2,7 @@
 * **Input:** One file with defocus values and defocus step size in nm.
 * **Output:**  Number (N) of files with shifted defocus values (shifts correspond to chosen defocus step size)
 		The output files have the same name as input file with number attached to the end:  
-		_setfocus.txt -> setfocus.txt_0 setfocus.txt_1 … setfocus.txt_(N-1)_  
+		_setfocus.txt -> setfocus.txt\_0 setfocus.txt\_1 … setfocus.txt\_(N-1)_  
 		The files have the same formatting as the input file.
 
 ### Steps 2-4 have to be done for every defocus file generated in step 1:
@@ -22,6 +22,6 @@
 
 ### 5. Reconstruction
 * **Input:** All CTF-corrected, aligned and filtered tilt-series.  
-Naming: stack.ali_0, stack.ali_1 … stack.ali_(n-1)
+Naming: _stack.ali\_0, stack.ali\_1 … stack.ali\_(N-1)_
 * **Output:**  Final tomogram.
 
