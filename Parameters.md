@@ -1,0 +1,123 @@
+## Parameters
+
+Parameters can be passed on command line, using text file (similar or the same as IMOD’s tilt.com), or combination of both. In the latter case, the command line parameters have higher priority, i.e. you can override the parameters in tilt.com file by passing the same parameter on command line. Parameters listed in the following text show the minimal requirements for running given algorithms, more parameters can be used (see e.g. tilt parameters from IMOD) – the description will follow soon. The parameters that are not recognized by the algorithm are simply ignored.
+
+
+### 1. Generate defocus files
+
+Requires following parameters:
+
+`Algorithm defocus
+     InputProjections input_stack.st  
+     FULLIMAGE 464 464`  
+`THICKNESS 140`  
+`TILTFILE angles.tlt`  
+`**SHIFT 0.0 0.0**`  
+`CorrectionType phaseflip | multiplication `  
+`DefocusFileFormat ctffind4 | imod`  
+`DefocusFile defocus_file.txt`  
+`PixelSize 0.135 (in nm)`  
+`DefocusStep 15 (in nm)`  
+` `  
+`Optionally:`  
+`CorrectAstigmatism 1 | 0`  
+`DefocusShiftFile file_with_additional_defocus.txt`
+
+**Notes**
+* The input tilt-series and volume dimensions are necessary to properly set up the geometry for creating defocus matrix. 
+* The shift should be set to zero even if for reconstruction we want to shift the tomogram in z!!! We assume the defocus to be estimated at the center of mass which should correspond to the shifted tomogram and thus here the shift should be zero.
+* For the specification on imod/ctffind4 formats see man pages of respective applications.
+* Additional defocus shift is currently passed in a text file and is in voxels!!! If center of my tomogram in z is 70 (the tomogram thickness is 140 in voxels) and shift of -10 voxels is desired, the file with additional defocus will contain value 60.
+
+Run:
+`./novaCTF -Algorithm defocus -InputProjections input_stack.st -FULLIMAGE 464 464 -THICKNESS 140 `
+`-TILTFILE angles.tlt -SHIFT 0.0 0.0 -CorrectionType phaseflip -DefocusFileFormat ctffind4 `
+`-CorrectAstigmatism 1 -DefocusFile defocus_file.txt -PixelSize 0.135 -DefocusStep 15 -DefocusShiftFile file_with_additional_defocus.txt`
+Or:
+`./novaCTF -param setup.com`
+ 
+2. CTF Correction:
+Algorithm ctfCorrection
+
+InputProjections input_stack.st
+DefocusFile defocus_file.txt_#n
+OutputFile corrected_stack.st_#n
+
+TILTFILE angles.tlt
+
+CorrectionType phaseflip | multiplication 
+DefocusFileFormat ctffind4 | imod
+
+PixelSize 0.135 (in nm)
+AmplitudeContrast 0.07
+Cs 2.7
+Volt 300
+
+Optionally:
+CorrectAstigmatism 0 | 1
+
+
+Run:
+./novaCTF -Algorithm ctfCorrection -InputProjections input_stack.st -OutputFile corrected_stack.st_#n
+-DefocusFile defocus_file.txt_#n -TILTFILE agnles.tlt  -CorrectionType phaseflip -DefocusFileFormat ctffind4 -CorrectAstigmatism 1 -PixelSize 0.135 -AmplitudeContrast 0.07 -Cs 2.7 -Volt 300
+
+Or:
+./novaCTF -param setup.com
+
+
+Note #1: This has to be run on all input stacks – can be parallelized if necessary. One has to be careful with naming – the output stacks has to be numbered the same way at the defocus files generated in the previous step.
+
+3. Additional processing
+Before the reconstruction and filtering the stacks have to be aligned and flipped:
+clip flipyz corrected_stack.ali_#n corrected_stack_flipped.ali_#n
+
+
+
+
+
+4. Filtering
+Algorithm filterProjections
+
+InputProjections corrected_stack_flipped.ali_#n
+OutputFile filtered_stack.ali_#n
+
+TILTFILE angles.tlt
+StackOrientation xz
+
+Optionally:
+RADIAL 0.3 0.05
+Note #1: For meaning of RADIAL parameter see IMOD’s tilt man page.
+Note #2: The StackOrientation parameter specify the rotation of the input stack – since we flipped it before, we have to specify xz, the default value xy for a non-flipped stack. We can filter non-flipped stack as well and flip afterwards (for the reconstruction it has to be flipped) but that does not correspond to the IMOD way of filtering in the reconstruction process.
+Run:
+./novaCTF -Algorithm filterProjections -InputProjections corrected_stack_flipped.ali_#n
+-OutputFile filtered_stack.ali_#n -TILTFILE angles.tlt -StackOrientation xz -RADIAL 0.3 0.05
+
+Or:
+./novaCTF -param setup.com
+
+5. Reconstruction
+
+Algorithm 3dctf
+InputProjections filtered_stack.ali (no number here!!!)
+OutputFile tomogram.rec
+TILTFILE angles.tlt
+
+THICKNESS 140
+FULLIMAGE 464 464
+SHIFT 0.0 -20.0
+
+PixelSize 0.135 (in nm)
+Defocus step 15 (in nm) or NumberOfInputStacks N
+
+Optionally:
+Use3DCTF 0 | 1  (default is 1)
+
+Note #1: If no 3D-CTF is desired, i.e. we have only one input stack, we put its name there and set Use3DCTF to 0. Otherwise, we put the base name without the number and without the underscore as InputProjections and the program will add the numbers automatically.
+Note #2: The number of input stacks can be specified either in the same way as in the first step, i.e. by giving defocus step in nm, or since we already know how many tilt-series we have as NumberOfInputStacks.
+
+Run:
+./novaCTF -Algorithm 3dctf -InputProjections filtered_stack.ali -OutputFile tomogram.rec -TILTFILE angles.tlt -THICKNESS 140 -FULLIMAGE 464 464 -SHIFT 0.0 -20.0 -PixelSize 0.135 (in nm) -Defocus step 15 (in nm) 
+
+Or:
+
+./novaCTF –param setup.com
