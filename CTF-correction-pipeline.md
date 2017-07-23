@@ -1,8 +1,8 @@
 ### 1. Generate defocus files:
-* **Input:** One file with defocus values and defocus step size in nm
+* **Input:** One file with defocus values and defocus step size in nm.
 * **Output:**  Number (N) of files with shifted defocus values (shifts correspond to chosen defocus step size)
 		The output files have the same name as input file with number attached to the end:  
-		setfocus.txt -> setfocus.txt_0 setfocus.txt_1 … setfocus.txt_(N-1)  
+		_setfocus.txt -> setfocus.txt_0 setfocus.txt_1 … setfocus.txt_(N-1)_  
 		The files have the same formatting as the input file.
 
 ### Steps 2-4 have to be done for every defocus file generated in step 1:
@@ -16,12 +16,12 @@
 ### 4. Filtering
 * **Important:** Prior next step, the tilt-series has to be flipped:
 `clip flipyz input.ali output.ali`
-* **Input:** Corrected tilt-series (has to be aligned and flipped at this point)
+* **Input:** Corrected tilt-series (have to be aligned and flipped at this point).
 * **Output:**  Filtered tilt-series.
 
 
 ### 5. Reconstruction
-* **Input:** All CTF-corrected, aligned and filtered tilt-series.
-		Naming: stack.ali_0, stack.ali_1 … stack.ali_(n-1)
+* **Input:** All CTF-corrected, aligned and filtered tilt-series.  
+Naming: _stack.ali_0, stack.ali_1 … stack.ali_(n-1)_
 * **Output:**  Final tomogram.
 
