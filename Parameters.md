@@ -6,7 +6,8 @@ Parameters can be passed on command line, using text file (similar or the same a
 ### 1. Generate defocus files
 
 Requires following parameters:
-<code><pre><b>Algorithm defocus</b>
+
+<pre><code><b>Algorithm defocus</b>
 InputProjections input_stack.st  
 FULLIMAGE 464 464  
 THICKNESS 140  
@@ -16,11 +17,11 @@ CorrectionType phaseflip | multiplication
 DefocusFileFormat ctffind4 | imod  
 DefocusFile defocus_file.txt  
 PixelSize 0.135 (in nm)  
-DefocusStep 15 (in nm)</pre></code>   
-  
+DefocusStep 15 (in nm)</code></pre>   
+
 Optionally:
-<code><pre>CorrectAstigmatism 1 | 0   
-DefocusShiftFile file_with_additional_defocus.txt</pre></code> 
+<pre><code>CorrectAstigmatism 1 | 0   
+DefocusShiftFile file_with_additional_defocus.txt</code></pre>
 
 **Notes**
 * The input tilt-series and volume dimensions are necessary to properly set up the geometry for creating defocus matrix. 
@@ -38,7 +39,8 @@ Or:
 ```
  
 ## 2. CTF Correction:
-<code><pre><b>Algorithm ctfCorrection</b>  
+
+<pre><code><b>Algorithm ctfCorrection</b>  
 InputProjections input_stack.st  
 DefocusFile defocus_file.txt_#n  
 OutputFile corrected_stack.st_#n  
@@ -48,10 +50,10 @@ DefocusFileFormat ctffind4 | imod
 PixelSize 0.135 (in nm)  
 AmplitudeContrast 0.07  
 Cs 2.7  
-Volt 300</pre></code>   
+Volt 300</code></pre>  
   
 Optionally:  
-<code><pre>CorrectAstigmatism 0 | 1</pre></code>
+<pre><code>CorrectAstigmatism 0 | 1</code></pre>
 
 Run:  
 ```
@@ -72,14 +74,14 @@ clip flipyz corrected_stack.ali_#n corrected_stack_flipped.ali_#n
 ```
 
 ## 4. Filtering
-<code><pre><b>Algorithm filterProjections</b>
+<pre><code><b>Algorithm filterProjections</b>
 InputProjections corrected_stack_flipped.ali_#n  
 OutputFile filtered_stack.ali_#n  
 TILTFILE angles.tlt  
-StackOrientation xz</pre></code>   
+StackOrientation xz</code></pre>   
   
 Optionally:  
-<code><pre>RADIAL 0.3 0.05</pre></code>   
+<pre><code>RADIAL 0.3 0.05</code></pre>   
 
 
 **Notes**
@@ -97,7 +99,7 @@ Or:
 ```
 
 ## 5. Reconstruction
-<code><pre><b>Algorithm 3dctf</b>
+<pre><code><b>Algorithm 3dctf</b>
 InputProjections filtered_stack.ali (**no number here!!!**)  
 OutputFile tomogram.rec  
 TILTFILE angles.tlt  
@@ -105,10 +107,10 @@ THICKNESS 140
 FULLIMAGE 464 464  
 SHIFT 0.0 -20.0  
 PixelSize 0.135 (in nm)  
-DefocusStep 15 (in nm) or NumberOfInputStacks N</pre></code>   
+DefocusStep 15 (in nm) or NumberOfInputStacks N</code></pre>   
 
 Optionally:   
-<code><pre>Use3DCTF 0 | 1  (default is 1) </pre></code>   
+<pre><code>Use3DCTF 0 | 1  (default is 1) </code></pre>
 
 **Notes**
 * If no 3D-CTF is desired, i.e. we have only one input stack, we set InputProjections to be its name and set Use3DCTF to 0. Otherwise, we put the base name without the number and without the underscore as InputProjections and the program will add the numbers automatically.
