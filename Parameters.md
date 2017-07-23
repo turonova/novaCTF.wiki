@@ -5,8 +5,7 @@ Parameters can be passed on command line, using text file (similar or the same a
 
 ### 1. Generate defocus files
 
-Requires following parameters:
-
+Required parameters:
 <pre><code><b>Algorithm defocus</b>
 InputProjections input_stack.st  
 FULLIMAGE 464 464  
@@ -19,14 +18,14 @@ DefocusFile defocus_file.txt
 PixelSize 0.135 (in nm)  
 DefocusStep 15 (in nm)</code></pre>   
 
-Optionally:
+Optional parameters: 
 <pre><code>CorrectAstigmatism 1 | 0   
 DefocusShiftFile file_with_additional_defocus.txt</code></pre>
 
 
 Run:  
 ```
-./novaCTF -Algorithm defocus -InputProjections input_stack.st -FULLIMAGE 464 464 -THICKNESS 140 -TILTFILE angles.tlt -SHIFT 0.0 0.0 -CorrectionType phaseflip -DefocusFileFormat ctffind4 -CorrectAstigmatism 1 -DefocusFile defocus_file.txt -PixelSize 0.135 -DefocusStep 15 -DefocusShiftFile file_with_additional_defocus.tx
+./novaCTF -Algorithm defocus -InputProjections input_stack.st -FULLIMAGE 464,464 -THICKNESS 140 -TILTFILE angles.tlt -SHIFT 0.0,0.0 -CorrectionType phaseflip -DefocusFileFormat ctffind4 -CorrectAstigmatism 1 -DefocusFile defocus_file.txt -PixelSize 0.135 -DefocusStep 15 -DefocusShiftFile file_with_additional_defocus.txt
 ```
 Or:  
 ```
@@ -41,6 +40,7 @@ Or:
  
 ## 2. CTF Correction:
 
+Required parameters:
 <pre><code><b>Algorithm ctfCorrection</b>  
 InputProjections input_stack.st  
 DefocusFile defocus_file.txt_#n  
@@ -53,12 +53,12 @@ AmplitudeContrast 0.07
 Cs 2.7  
 Volt 300</code></pre>  
   
-Optionally:  
+Optional parameters:   
 <pre><code>CorrectAstigmatism 0 | 1</code></pre>
 
 Run:  
 ```
-./novaCTF -Algorithm ctfCorrection -InputProjections input_stack.st -OutputFile corrected_stack.st_#n -DefocusFile defocus_file.txt_#n -TILTFILE agnles.tlt  -CorrectionType phaseflip -DefocusFileFormat ctffind4 -CorrectAstigmatism 1 -PixelSize 0.135 -AmplitudeContrast 0.07 -Cs 2.7 -Volt 300
+./novaCTF -Algorithm ctfCorrection -InputProjections input_stack.st -OutputFile corrected_stack.st_#n -DefocusFile defocus_file.txt_#n -TILTFILE angles.tlt  -CorrectionType phaseflip -DefocusFileFormat ctffind4 -CorrectAstigmatism 1 -PixelSize 0.135 -AmplitudeContrast 0.07 -Cs 2.7 -Volt 300
 ```
 Or:  
 ```
@@ -75,18 +75,20 @@ clip flipyz corrected_stack.ali_#n corrected_stack_flipped.ali_#n
 ```
 
 ## 4. Filtering
+
+Required parameters:
 <pre><code><b>Algorithm filterProjections</b>
 InputProjections corrected_stack_flipped.ali_#n  
 OutputFile filtered_stack.ali_#n  
 TILTFILE angles.tlt  
 StackOrientation xz</code></pre>   
   
-Optionally:  
+Optional parameters:   
 <pre><code>RADIAL 0.3 0.05</code></pre>   
 
 Run:  
 ```
-./novaCTF -Algorithm filterProjections -InputProjections corrected_stack_flipped.ali_#n -OutputFile filtered_stack.ali_#n -TILTFILE angles.tlt -StackOrientation xz -RADIAL 0.3 0.05
+./novaCTF -Algorithm filterProjections -InputProjections corrected_stack_flipped.ali_#n -OutputFile filtered_stack.ali_#n -TILTFILE angles.tlt -StackOrientation xz -RADIAL 0.3,0.05
 ```
 
 Or:  
@@ -99,8 +101,10 @@ Or:
 * The StackOrientation parameter specify the rotation of the input stack – since we flipped it before, we have to specify xz, the default value xy for a non-flipped stack. We can filter non-flipped stack as well and flip afterwards (for the reconstruction it has to be flipped) but that does not correspond to the IMOD way of filtering in the reconstruction process.
 
 ## 5. Reconstruction
+
+Required parameters:
 <pre><code><b>Algorithm 3dctf</b>
-InputProjections filtered_stack.ali (**no number here!!!**)  
+InputProjections filtered_stack.ali (<b>no number here!!!</b>)  
 OutputFile tomogram.rec  
 TILTFILE angles.tlt  
 THICKNESS 140  
@@ -109,12 +113,12 @@ SHIFT 0.0 -20.0
 PixelSize 0.135 (in nm)  
 DefocusStep 15 (in nm) or NumberOfInputStacks N</code></pre>   
 
-Optionally:   
+Optional parameters:   
 <pre><code>Use3DCTF 0 | 1  (default is 1) </code></pre>
 
 Run:  
 ```
-./novaCTF -Algorithm 3dctf -InputProjections filtered_stack.ali -OutputFile tomogram.rec -TILTFILE angles.tlt -THICKNESS 140 -FULLIMAGE 464 464 -SHIFT 0.0 -20.0 -PixelSize 0.135 (in nm) -Defocus step 15 (in nm) 
+./novaCTF -Algorithm 3dctf -InputProjections filtered_stack.ali -OutputFile tomogram.rec -TILTFILE angles.tlt -THICKNESS 140 -FULLIMAGE 464,464 -SHIFT 0.0,-20.0 -PixelSize 0.135 -DefocusStep 15
 ```
 
 Or:  
