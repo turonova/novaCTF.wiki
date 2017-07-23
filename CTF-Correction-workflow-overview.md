@@ -18,7 +18,7 @@ A brief overview of general CTF-correction pipeline. For details on how to run t
 ### 3. Additional processing of tilt-series, i.e. alignment, gold bead removal, taper…
 
 ### 4. Filtering
-* **Important:** Prior next step, the tilt-series has to be flipped:  
+* **Important:** Prior the filtering, the tilt-series has to be flipped:  
 `clip flipyz input.ali output.ali`
 * **Input:** Corrected tilt-series (have to be aligned and flipped at this point).
 * **Output:**  Filtered tilt-series.
