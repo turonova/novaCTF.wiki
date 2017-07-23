@@ -5,21 +5,22 @@
 		setfocus.txt -> setfocus.txt_0 setfocus.txt_1 … setfocus.txt_(N-1)  
 		The files have the same formatting as the input file.
 
-### Next steps has to be done for every defocus file generated in step 1:
+### Steps 2-4 have to be done for every defocus file generated in step 1:
 
 ### 2. CTF correction:
 * **Input:**  Uncorrected tilt-series (does not have to be aligned) and one defocus file
 * **Output:**  Corrected tilt-series. 
+
 ### 3. Additional processing of tilt-series, i.e. alignment, gold bead removal, taper…
-	Important: Prior next step, the tilt-series has to be flipped:
-		clip flipyz input.ali output.ali
 
 ### 4. Filtering
+* **Important:** Prior next step, the tilt-series has to be flipped:
+`clip flipyz input.ali output.ali`
 * **Input:** Corrected tilt-series (has to be aligned and flipped at this point)
 * **Output:**  Filtered tilt-series.
 
 
-5. Reconstruction
+### 5. Reconstruction
 * **Input:** All CTF-corrected, aligned and filtered tilt-series.
 		Naming: stack.ali_0, stack.ali_1 … stack.ali_(n-1)
 * **Output:**  Final tomogram.
