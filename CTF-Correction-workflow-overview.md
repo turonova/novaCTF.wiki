@@ -1,4 +1,4 @@
-## CTF correction pipeline
+## CTF-Correction workflow overview
 A brief overview of general CTF-correction pipeline. For details on how to run the following steps or parameter setup see Parameters.
 
 
