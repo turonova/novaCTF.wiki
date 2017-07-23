@@ -23,11 +23,6 @@ Optionally:
 <pre><code>CorrectAstigmatism 1 | 0   
 DefocusShiftFile file_with_additional_defocus.txt</code></pre>
 
-**Notes**
-* The input tilt-series and volume dimensions are necessary to properly set up the geometry for creating defocus matrix. 
-* The shift should be set to zero even if for reconstruction we want to shift the tomogram in z!!! We assume the defocus to be estimated at the center of mass which should correspond to the shifted tomogram and thus here the shift should be zero.
-* For the specification on imod/ctffind4 formats see man pages of respective applications.
-* Additional defocus shift is currently passed in a text file and is in voxels!!! If center of my tomogram in z is 70 (the tomogram thickness is 140 in voxels) and shift of -10 voxels is desired, the file with additional defocus will contain value 60.
 
 Run:  
 ```
@@ -35,8 +30,14 @@ Run:
 ```
 Or:  
 ```
-./novaCTF -param setup.com
+./novaCTF -param setup_defocus.com
 ```
+
+**Notes**
+* The input tilt-series and volume dimensions are necessary to properly set up the geometry for creating defocus matrix. 
+* The shift should be set to zero even if for reconstruction we want to shift the tomogram in z!!! We assume the defocus to be estimated at the center of mass which should correspond to the shifted tomogram and thus here the shift should be zero.
+* For the specification on imod/ctffind4 formats see man pages of respective applications.
+* Additional defocus shift is currently passed in a text file and is in voxels!!! If center of my tomogram in z is 70 (the tomogram thickness is 140 in voxels) and shift of -10 voxels is desired, the file with additional defocus will contain value 60.
  
 ## 2. CTF Correction:
 
@@ -61,7 +62,7 @@ Run:
 ```
 Or:  
 ```
-./novaCTF -param setup.com
+./novaCTF -param setup_ctfCorrection.com
 ```
 
 **Notes**
@@ -83,11 +84,6 @@ StackOrientation xz</code></pre>
 Optionally:  
 <pre><code>RADIAL 0.3 0.05</code></pre>   
 
-
-**Notes**
-* For meaning of RADIAL parameter see IMOD’s tilt man page.
-* The StackOrientation parameter specify the rotation of the input stack – since we flipped it before, we have to specify xz, the default value xy for a non-flipped stack. We can filter non-flipped stack as well and flip afterwards (for the reconstruction it has to be flipped) but that does not correspond to the IMOD way of filtering in the reconstruction process.
-
 Run:  
 ```
 ./novaCTF -Algorithm filterProjections -InputProjections corrected_stack_flipped.ali_#n -OutputFile filtered_stack.ali_#n -TILTFILE angles.tlt -StackOrientation xz -RADIAL 0.3 0.05
@@ -95,8 +91,12 @@ Run:
 
 Or:  
 ```
-./novaCTF -param setup.com
+./novaCTF -param setup_filter.com
 ```
+
+**Notes**
+* For meaning of RADIAL parameter see IMOD’s tilt man page.
+* The StackOrientation parameter specify the rotation of the input stack – since we flipped it before, we have to specify xz, the default value xy for a non-flipped stack. We can filter non-flipped stack as well and flip afterwards (for the reconstruction it has to be flipped) but that does not correspond to the IMOD way of filtering in the reconstruction process.
 
 ## 5. Reconstruction
 <pre><code><b>Algorithm 3dctf</b>
@@ -112,10 +112,6 @@ DefocusStep 15 (in nm) or NumberOfInputStacks N</code></pre>
 Optionally:   
 <pre><code>Use3DCTF 0 | 1  (default is 1) </code></pre>
 
-**Notes**
-* If no 3D-CTF is desired, i.e. we have only one input stack, we set InputProjections to be its name and set Use3DCTF to 0. Otherwise, we put the base name without the number and without the underscore as InputProjections and the program will add the numbers automatically.
-* The number of input stacks can be specified either in the same way as in the first step, i.e. by giving defocus step in nm, or since we already know how many tilt-series we have as NumberOfInputStacks.
-
 Run:  
 ```
 ./novaCTF -Algorithm 3dctf -InputProjections filtered_stack.ali -OutputFile tomogram.rec -TILTFILE angles.tlt -THICKNESS 140 -FULLIMAGE 464 464 -SHIFT 0.0 -20.0 -PixelSize 0.135 (in nm) -Defocus step 15 (in nm) 
@@ -123,5 +119,10 @@ Run:
 
 Or:  
 ```
-./novaCTF –param setup.com
+./novaCTF –param setup_reconstruction.com
 ```
+
+
+**Notes**
+* If no 3D-CTF is desired, i.e. we have only one input stack, we set InputProjections to be its name and set Use3DCTF to 0. Otherwise, we put the base name without the number and without the underscore as InputProjections and the program will add the numbers automatically.
+* The number of input stacks can be specified either in the same way as in the first step, i.e. by giving defocus step in nm, or since we already know how many tilt-series we have as NumberOfInputStacks.
