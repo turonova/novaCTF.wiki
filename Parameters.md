@@ -1,6 +1,6 @@
 ## Parameters
 
-Parameters can be passed on command line, using text file (similar or the same as IMOD’s tilt.com), or combination of both. In the latter case, the command line parameters have higher priority, i.e. you can override the parameters in tilt.com file by passing the same parameter on command line. Parameters listed in the following text show the minimal requirements for running given algorithms, more parameters can be used (see e.g. tilt parameters from IMOD) – the description will follow soon. The parameters that are not recognized by the algorithm are simply ignored.
+Most of the parameters used within NovaCTF are identical to those needed for corresponding functions in IMOD package (see parameters of tilt, newstack, ctfphaseflip for details). Similar to IMOD, parameters can be passed on command line, using text file (similar or the same as IMOD’s tilt.com), or combination of both. In the latter case, the command line parameters have higher priority, i.e. you can override the parameters in tilt.com file by passing the same parameter on command line. Parameters listed in the following text show the minimal requirements for running given algorithms, more parameters can be used (see e.g. tilt parameters from IMOD) – the description will follow soon. The parameters that are not recognized by the algorithm are simply ignored.
 
 The example setup files for each of the algorithms implemented within NovaCTF are provided in setup_examples folder.
 
