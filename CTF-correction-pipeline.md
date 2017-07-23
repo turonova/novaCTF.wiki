@@ -1,3 +1,7 @@
+## CTF correction pipeline
+A brief overview of general CTF-correction pipeline. For details on how to run the following steps or parameter setup see Parameters.
+
+
 ### 1. Generate defocus files:
 * **Input:** One file with defocus values and defocus step size in nm.
 * **Output:**  Number (N) of files with shifted defocus values (shifts correspond to chosen defocus step size)
