@@ -11,6 +11,7 @@ Example:
 
 `make includepath="/g/software/linux/pack/fftw-3.3.4/include" libpath="/g/software/linux/pack/fftw-3.3.4/lib /g/software/linux/pack/fftw-3.1.2/lib64"`
 
-Note #1: Typically both libraries should be in one folder and thus one library path should be sufficient.
+### Notes
+* Typically both libraries should be in one folder and thus one library path should be sufficient.
 
-Note #2: novaCTF also requires standard libraries with the standard path being /usr/lib64 – if the libraries are elsewhere open makefile and change the path on 10th line accordingly.
+* NovaCTF also requires standard libraries with the standard path being /usr/lib64 – if the libraries are elsewhere open makefile and change the path accordingly.
