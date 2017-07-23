@@ -1,5 +1,5 @@
 ## CTF-Correction workflow overview
-A brief overview of general CTF-correction pipeline. For details on how to run the following steps or parameter setup see Parameters.
+A brief overview of general CTF-correction pipeline. For details on how to run the following steps or parameter setup see section [Parameters](https://github.com/turonova/novaCTF/wiki/Parameters).
 
 
 ### 1. Generate defocus files:
