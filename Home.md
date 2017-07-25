@@ -5,4 +5,4 @@ _([doi.org/10.1016/j.jsb.2017.07.007](https://doi.org/10.1016/j.jsb.2017.07.007)
 <a href="https://doi.org/10.1016/j.jsb.2017.07.007" target="_blank">doi.org/10.1016/j.jsb.2017.07.007</a>
 
 
-The source code for NovaCTF is distributed under an LGPL license.
+The source code for NovaCTF is distributed under an GPL v.3 license.
