@@ -3,7 +3,9 @@
 The program requires path to the include files from fftw3 as well as following fftw3 libraries:
 fftw3 fftw3f
 
-To compile the program in release mode run:
+To compile the program you need to have GCC compiler version 4.9 or higher (the older version might compile the program but some issues with parameter handling and paths' specification were reported when using older compiler versions). 
+
+To compile in release mode run:
 
 `make includepath="path_to_fftw_include_files" libpath="path_to_fftw_libraries"`
 
