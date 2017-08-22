@@ -13,7 +13,7 @@ A brief overview of general CTF-correction pipeline. For details on how to run t
 
 ### 2. CTF correction:
 * **Input:**  Uncorrected tilt-series (does not have to be aligned) and one defocus file.
-* **Output:**  Corrected tilt-series. 
+* **Output:**  Corrected tilt-series. Regardless of the input mode, the corrected tilt-series are stored in floats (i.e. mode 2). This is to avoid unnecessary conversions from integers to floats between individual algorithms as much as possible - CTF correction, filtering as well as the reconstruction routine are all done using float values.
 
 ### 3. Additional processing of tilt-series, i.e. alignment, gold bead removal, taper…
 
@@ -21,7 +21,7 @@ A brief overview of general CTF-correction pipeline. For details on how to run t
 * **Important:** Prior the filtering, the tilt-series has to be flipped:  
 `clip flipyz input.ali output.ali`
 * **Input:** Corrected tilt-series (have to be aligned and flipped at this point).
-* **Output:**  Filtered tilt-series.
+* **Output:**  Filtered tilt-series (in floats, i.e. in mode 2).
 
 
 ### 5. Reconstruction
