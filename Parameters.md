@@ -68,7 +68,7 @@ Or:
 ```
 
 **Notes**
-* This has to be run on all input stacks – can be parallelized if necessary. One has to be careful with naming – the output stacks has to be numbered the same way at the defocus files generated in the previous step.
+* This has to be run on all input stacks – can be parallelized if necessary. One has to be careful with naming – the output stacks has to be numbered the same way as the defocus files generated in the previous step.
 
 ## 3. Additional processing
 Before the filtering and reconstruction the stacks have to be at least aligned and flipped (i.e. before filtering using NovaCTF and reconstruction the XYZ orientation has to be changed to XZY):  
