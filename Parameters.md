@@ -4,6 +4,7 @@ Most of the parameters used within NovaCTF are identical to those needed for cor
 
 The example setup files for each of the algorithms implemented within NovaCTF are provided in setup_examples folder.
 
+Note that the parameters presented on this page (and also in the example setup files) are for **illustration purposes only** and you should always replace them by parameters that are specific to your data.
 
 ### 1. Generate defocus files
 
