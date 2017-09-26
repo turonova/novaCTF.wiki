@@ -106,6 +106,7 @@ Or:
 * For meaning of RADIAL parameter see IMOD’s tilt man page.
 * At the time we implemented novaCTF, IMOD was offering only radial filtering and so currently this is the only filtering option we provide. In IMOD version 4.9.2 and higher, there are more filters offered for reconstruction – if you want to use them, you can used IMOD directly to filter the input stacks, just bear in mind you have to keep the numbering convention and you have to have XZY orientation of your stacks before you proceed with reconstruction.
 * The StackOrientation parameter specify the rotation of the input stack – since we flipped it before, we have to specify xz, the default value xy for a non-flipped stack. We can filter non-flipped stack as well and flip afterwards (for the reconstruction it has to be flipped) but that does not correspond to the IMOD way of filtering in the reconstruction process.
+* Update: 26.10.2017: Added option FakeSIRTiterations (see IMOD's [tilt man page](http://bio3d.colorado.edu/imod/doc/man/tilt.html) for more information). This option can be used if visual appearance of tomograms is important - for that reason it makes sense to combine it with phase-flip type of CTF correction (multiplication tends to worsen tomograms' VISUAL quality).
 
 ## 5. Reconstruction
 
