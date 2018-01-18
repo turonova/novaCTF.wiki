@@ -137,4 +137,4 @@ Or:
 
 **Notes**
 * If no 3D-CTF is desired, i.e. we have only one input stack, we set InputProjections to be its name and set Use3DCTF to 0. Otherwise, we put the base name without the number and without the underscore as InputProjections and the program will add the numbers automatically.
-* The number of input stacks can be specified either in the same way as in the first step, i.e. by giving defocus step in nm, or since we already know how many tilt-series we have as NumberOfInputStacks.
+* The number of input stacks can be specified either in the same way as in the first step, i.e. by giving defocus step in nm, or since we already know how many tilt-series we have as NumberOfInputStacks. **In case DefocusStep is used for specification, PixelSize has to be specified as well!!!**
